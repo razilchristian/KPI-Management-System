@@ -146,60 +146,62 @@ export default function ManagerDashboard() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Employee</TableHead>
-                <TableHead className="hidden md:table-cell">Department</TableHead>
-                <TableHead className="hidden lg:table-cell">Branch</TableHead>
-                <TableHead className="text-right">KPI</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden sm:table-cell">Review</TableHead>
-                <TableHead className="text-right">Action</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {team.map((e) => (
-                <TableRow key={e.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-2.5">
-                      <Avatar className="size-8">
-                        <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
-                          {e.initials}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex flex-col leading-tight">
-                        <span className="text-sm font-medium">{e.name}</span>
-                        <span className="text-xs text-muted-foreground">{e.designation}</span>
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden text-sm md:table-cell">{e.department}</TableCell>
-                  <TableCell className="hidden text-sm text-muted-foreground lg:table-cell">{e.branch}</TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">{e.kpi.toFixed(1)}</TableCell>
-                  <TableCell>
-                    <RagBadge status={e.rag} />
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    <Badge
-                      variant={e.reviewStatus === 'Approved' ? 'secondary' : 'outline'}
-                      className={e.reviewStatus !== 'Approved' ? 'text-warning-foreground border-warning/40 bg-warning/10' : ''}
-                    >
-                      {e.reviewStatus}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={`/kpi/${e.id}`}>
-                        Evaluate
-                        <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  </TableCell>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Employee</TableHead>
+                  <TableHead className="hidden md:table-cell">Department</TableHead>
+                  <TableHead className="hidden lg:table-cell">Branch</TableHead>
+                  <TableHead className="text-right">KPI</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden sm:table-cell">Review</TableHead>
+                  <TableHead className="text-right">Action</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {team.map((e) => (
+                  <TableRow key={e.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-2.5">
+                        <Avatar className="size-8">
+                          <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
+                            {e.initials}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col leading-tight">
+                          <span className="text-sm font-medium">{e.name}</span>
+                          <span className="text-xs text-muted-foreground">{e.designation}</span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden text-sm md:table-cell">{e.department}</TableCell>
+                    <TableCell className="hidden text-sm text-muted-foreground lg:table-cell">{e.branch}</TableCell>
+                    <TableCell className="text-right font-medium tabular-nums">{e.kpi.toFixed(1)}</TableCell>
+                    <TableCell>
+                      <RagBadge status={e.rag} />
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <Badge
+                        variant={e.reviewStatus === 'Approved' ? 'secondary' : 'outline'}
+                        className={e.reviewStatus !== 'Approved' ? 'text-warning-foreground border-warning/40 bg-warning/10' : ''}
+                      >
+                        {e.reviewStatus}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button variant="ghost" size="sm" asChild>
+                        <Link href={`/kpi/${e.id}`}>
+                          Evaluate
+                          <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
 
@@ -240,36 +242,38 @@ export default function ManagerDashboard() {
             <CardDescription>Incidents by category · July 2026</CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Category</TableHead>
-                  <TableHead className="text-right">Incidents</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {BUSINESS_LOSS_CATEGORIES.map((c) => (
-                  <TableRow key={c.category}>
-                    <TableCell className="flex items-center gap-2 font-medium">
-                      <AlertTriangle className="size-3.5 text-warning" aria-hidden="true" />
-                      {c.category}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">{c.incidents}</TableCell>
-                    <TableCell className="text-right tabular-nums">{formatINR(c.amount)}</TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Category</TableHead>
+                    <TableHead className="text-right">Incidents</TableHead>
+                    <TableHead className="text-right">Amount</TableHead>
                   </TableRow>
-                ))}
-                <TableRow>
-                  <TableCell className="font-semibold">Total</TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">
-                    {BUSINESS_LOSS_CATEGORIES.reduce((s, c) => s + c.incidents, 0)}
-                  </TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">
-                    {formatINR(BUSINESS_LOSS_CATEGORIES.reduce((s, c) => s + c.amount, 0))}
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {BUSINESS_LOSS_CATEGORIES.map((c) => (
+                    <TableRow key={c.category}>
+                      <TableCell className="flex items-center gap-2 font-medium">
+                        <AlertTriangle className="size-3.5 text-warning" aria-hidden="true" />
+                        {c.category}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{c.incidents}</TableCell>
+                      <TableCell className="text-right tabular-nums">{formatINR(c.amount)}</TableCell>
+                    </TableRow>
+                  ))}
+                  <TableRow>
+                    <TableCell className="font-semibold">Total</TableCell>
+                    <TableCell className="text-right font-semibold tabular-nums">
+                      {BUSINESS_LOSS_CATEGORIES.reduce((s, c) => s + c.incidents, 0)}
+                    </TableCell>
+                    <TableCell className="text-right font-semibold tabular-nums">
+                      {formatINR(BUSINESS_LOSS_CATEGORIES.reduce((s, c) => s + c.amount, 0))}
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>

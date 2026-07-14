@@ -175,28 +175,30 @@ export default function CeoDashboard() {
             <CardDescription>By average KPI · July 2026</CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-10">#</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead className="text-right">Avg KPI</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rankedDepts.map((d, i) => (
-                  <TableRow key={d.department}>
-                    <TableCell className="font-medium tabular-nums text-muted-foreground">{i + 1}</TableCell>
-                    <TableCell className="font-medium">{d.department}</TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">{d.avgKpi.toFixed(1)}</TableCell>
-                    <TableCell>
-                      <RagBadge status={d.rag} />
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-10">#</TableHead>
+                    <TableHead>Department</TableHead>
+                    <TableHead className="text-right">Avg KPI</TableHead>
+                    <TableHead>Status</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {rankedDepts.map((d, i) => (
+                    <TableRow key={d.department}>
+                      <TableCell className="font-medium tabular-nums text-muted-foreground">{i + 1}</TableCell>
+                      <TableCell className="font-medium">{d.department}</TableCell>
+                      <TableCell className="text-right font-medium tabular-nums">{d.avgKpi.toFixed(1)}</TableCell>
+                      <TableCell>
+                        <RagBadge status={d.rag} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
 
@@ -206,31 +208,33 @@ export default function CeoDashboard() {
             <CardDescription>By average KPI · July 2026</CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-10">#</TableHead>
-                  <TableHead>Branch</TableHead>
-                  <TableHead className="text-right">Avg KPI</TableHead>
-                  <TableHead className="hidden text-right sm:table-cell">Headcount</TableHead>
-                  <TableHead className="hidden text-right md:table-cell">Business Loss</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rankedBranches.map((b, i) => (
-                  <TableRow key={b.branch}>
-                    <TableCell className="font-medium tabular-nums text-muted-foreground">{i + 1}</TableCell>
-                    <TableCell className="flex items-center gap-2 font-medium">
-                      <Building2 className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                      {b.branch}
-                    </TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">{b.avgKpi.toFixed(1)}</TableCell>
-                    <TableCell className="hidden text-right tabular-nums sm:table-cell">{b.headcount}</TableCell>
-                    <TableCell className="hidden text-right tabular-nums md:table-cell">{formatINR(b.businessLoss)}</TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-10">#</TableHead>
+                    <TableHead>Branch</TableHead>
+                    <TableHead className="text-right">Avg KPI</TableHead>
+                    <TableHead className="hidden text-right sm:table-cell">Headcount</TableHead>
+                    <TableHead className="hidden text-right md:table-cell">Business Loss</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {rankedBranches.map((b, i) => (
+                    <TableRow key={b.branch}>
+                      <TableCell className="font-medium tabular-nums text-muted-foreground">{i + 1}</TableCell>
+                      <TableCell className="flex items-center gap-2 font-medium">
+                        <Building2 className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                        {b.branch}
+                      </TableCell>
+                      <TableCell className="text-right font-medium tabular-nums">{b.avgKpi.toFixed(1)}</TableCell>
+                      <TableCell className="hidden text-right tabular-nums sm:table-cell">{b.headcount}</TableCell>
+                      <TableCell className="hidden text-right tabular-nums md:table-cell">{formatINR(b.businessLoss)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>

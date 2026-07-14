@@ -184,39 +184,41 @@ export default function ReportsPage() {
               </Select>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Department</TableHead>
-                    <TableHead>Branch</TableHead>
-                    <TableHead className="text-right">KPI</TableHead>
-                    <TableHead className="text-right">Attendance</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredEmployees.map((e) => (
-                    <TableRow key={e.id}>
-                      <TableCell>
-                        <div className="flex flex-col">
-                          <span className="font-medium">{e.name}</span>
-                          <span className="text-xs text-muted-foreground">{e.id}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">{e.department}</TableCell>
-                      <TableCell className="text-muted-foreground">{e.branch}</TableCell>
-                      <TableCell className="text-right font-medium tabular-nums">
-                        {e.kpi.toFixed(1)}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{e.attendancePct}%</TableCell>
-                      <TableCell>
-                        <RagBadge status={e.rag} />
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Employee</TableHead>
+                      <TableHead>Department</TableHead>
+                      <TableHead>Branch</TableHead>
+                      <TableHead className="text-right">KPI</TableHead>
+                      <TableHead className="text-right">Attendance</TableHead>
+                      <TableHead>Status</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredEmployees.map((e) => (
+                      <TableRow key={e.id}>
+                        <TableCell>
+                          <div className="flex flex-col">
+                            <span className="font-medium">{e.name}</span>
+                            <span className="text-xs text-muted-foreground">{e.id}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">{e.department}</TableCell>
+                        <TableCell className="text-muted-foreground">{e.branch}</TableCell>
+                        <TableCell className="text-right font-medium tabular-nums">
+                          {e.kpi.toFixed(1)}
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">{e.attendancePct}%</TableCell>
+                        <TableCell>
+                          <RagBadge status={e.rag} />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -254,36 +256,38 @@ export default function ReportsPage() {
               <CardDescription>Location-wise performance summary</CardDescription>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Branch</TableHead>
-                    <TableHead className="text-right">Headcount</TableHead>
-                    <TableHead className="text-right">Avg KPI</TableHead>
-                    <TableHead className="text-right">Attendance</TableHead>
-                    <TableHead className="text-right">Business Loss</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {BRANCH_STATS.map((b) => (
-                    <TableRow key={b.branch}>
-                      <TableCell className="font-medium">{b.branch}</TableCell>
-                      <TableCell className="text-right tabular-nums">{b.headcount}</TableCell>
-                      <TableCell className="text-right font-medium tabular-nums">
-                        {b.avgKpi.toFixed(1)}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{b.attendance}%</TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {formatINR(b.businessLoss)}
-                      </TableCell>
-                      <TableCell>
-                        <RagBadge status={getRagStatus(b.avgKpi)} />
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Branch</TableHead>
+                      <TableHead className="text-right">Headcount</TableHead>
+                      <TableHead className="text-right">Avg KPI</TableHead>
+                      <TableHead className="text-right">Attendance</TableHead>
+                      <TableHead className="text-right">Business Loss</TableHead>
+                      <TableHead>Status</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {BRANCH_STATS.map((b) => (
+                      <TableRow key={b.branch}>
+                        <TableCell className="font-medium">{b.branch}</TableCell>
+                        <TableCell className="text-right tabular-nums">{b.headcount}</TableCell>
+                        <TableCell className="text-right font-medium tabular-nums">
+                          {b.avgKpi.toFixed(1)}
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">{b.attendance}%</TableCell>
+                        <TableCell className="text-right tabular-nums">
+                          {formatINR(b.businessLoss)}
+                        </TableCell>
+                        <TableCell>
+                          <RagBadge status={getRagStatus(b.avgKpi)} />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -327,33 +331,35 @@ export default function ReportsPage() {
               <CardDescription>Incidents by category — July 2026</CardDescription>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Category</TableHead>
-                    <TableHead className="text-right">Incidents</TableHead>
-                    <TableHead className="text-right">Amount</TableHead>
-                    <TableHead className="text-right">Share of Total</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {BUSINESS_LOSS_CATEGORIES.map((c) => {
-                    const total = BUSINESS_LOSS_CATEGORIES.reduce((s, x) => s + x.amount, 0)
-                    return (
-                      <TableRow key={c.category}>
-                        <TableCell className="font-medium">{c.category}</TableCell>
-                        <TableCell className="text-right tabular-nums">{c.incidents}</TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {formatINR(c.amount)}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {Math.round((c.amount / total) * 100)}%
-                        </TableCell>
-                      </TableRow>
-                    )
-                  })}
-                </TableBody>
-              </Table>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Category</TableHead>
+                      <TableHead className="text-right">Incidents</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
+                      <TableHead className="text-right">Share of Total</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {BUSINESS_LOSS_CATEGORIES.map((c) => {
+                      const total = BUSINESS_LOSS_CATEGORIES.reduce((s, x) => s + x.amount, 0)
+                      return (
+                        <TableRow key={c.category}>
+                          <TableCell className="font-medium">{c.category}</TableCell>
+                          <TableCell className="text-right tabular-nums">{c.incidents}</TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {formatINR(c.amount)}
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {Math.round((c.amount / total) * 100)}%
+                          </TableCell>
+                        </TableRow>
+                      )
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>

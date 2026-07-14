@@ -223,36 +223,38 @@ export default function ProfilePage({
             <CardDescription>July 2026 - Daily swipe records</CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Day</TableHead>
-                  <TableHead>In</TableHead>
-                  <TableHead>Out</TableHead>
-                  <TableHead>Late By</TableHead>
-                  <TableHead className="text-right">Hours</TableHead>
-                  <TableHead className="text-center">Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {ATTENDANCE_LOGS.map((log, i) => (
-                  <TableRow key={i}>
-                    <TableCell className="font-medium">{log.date}</TableCell>
-                    <TableCell>{log.day}</TableCell>
-                    <TableCell>{log.inTime}</TableCell>
-                    <TableCell>{log.outTime}</TableCell>
-                    <TableCell>{log.lateBy !== '--' ? <span className="text-destructive font-medium">{log.lateBy}</span> : '--'}</TableCell>
-                    <TableCell className="text-right tabular-nums">{log.hours}</TableCell>
-                    <TableCell className="text-center">
-                      <Badge variant={log.status === 'present' ? 'outline' : log.status === 'Late' ? 'secondary' : 'destructive'} className={log.status === 'present' ? 'bg-success/10 text-success border-success/20' : log.status === 'Late' ? 'bg-warning/10 text-warning-foreground border-warning/20' : ''}>
-                        {log.status}
-                      </Badge>
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Day</TableHead>
+                    <TableHead>In</TableHead>
+                    <TableHead>Out</TableHead>
+                    <TableHead>Late By</TableHead>
+                    <TableHead className="text-right">Hours</TableHead>
+                    <TableHead className="text-center">Status</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {ATTENDANCE_LOGS.map((log, i) => (
+                    <TableRow key={i}>
+                      <TableCell className="font-medium">{log.date}</TableCell>
+                      <TableCell>{log.day}</TableCell>
+                      <TableCell>{log.inTime}</TableCell>
+                      <TableCell>{log.outTime}</TableCell>
+                      <TableCell>{log.lateBy !== '--' ? <span className="text-destructive font-medium">{log.lateBy}</span> : '--'}</TableCell>
+                      <TableCell className="text-right tabular-nums">{log.hours}</TableCell>
+                      <TableCell className="text-center">
+                        <Badge variant={log.status === 'present' ? 'outline' : log.status === 'Late' ? 'secondary' : 'destructive'} className={log.status === 'present' ? 'bg-success/10 text-success border-success/20' : log.status === 'Late' ? 'bg-warning/10 text-warning-foreground border-warning/20' : ''}>
+                          {log.status}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -280,32 +280,34 @@ export default function HrDashboard() {
           <CardDescription>KPI, attendance, open points and business loss by department</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Department</TableHead>
-                <TableHead className="text-right">Headcount</TableHead>
-                <TableHead className="text-right">Avg KPI</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden text-right sm:table-cell">Attendance</TableHead>
-                <TableHead className="hidden text-right md:table-cell">Business Loss</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {DEPARTMENT_STATS.map((d) => (
-                <TableRow key={d.department}>
-                  <TableCell className="font-medium">{d.department}</TableCell>
-                  <TableCell className="text-right tabular-nums">{d.headcount}</TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">{d.avgKpi.toFixed(1)}</TableCell>
-                  <TableCell>
-                    <RagBadge status={d.rag} />
-                  </TableCell>
-                  <TableCell className="hidden text-right tabular-nums sm:table-cell">{d.attendance}%</TableCell>
-                  <TableCell className="hidden text-right tabular-nums md:table-cell">{formatINR(d.businessLoss)}</TableCell>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Department</TableHead>
+                  <TableHead className="text-right">Headcount</TableHead>
+                  <TableHead className="text-right">Avg KPI</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden text-right sm:table-cell">Attendance</TableHead>
+                  <TableHead className="hidden text-right md:table-cell">Business Loss</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {DEPARTMENT_STATS.map((d) => (
+                  <TableRow key={d.department}>
+                    <TableCell className="font-medium">{d.department}</TableCell>
+                    <TableCell className="text-right tabular-nums">{d.headcount}</TableCell>
+                    <TableCell className="text-right font-medium tabular-nums">{d.avgKpi.toFixed(1)}</TableCell>
+                    <TableCell>
+                      <RagBadge status={d.rag} />
+                    </TableCell>
+                    <TableCell className="hidden text-right tabular-nums sm:table-cell">{d.attendance}%</TableCell>
+                    <TableCell className="hidden text-right tabular-nums md:table-cell">{formatINR(d.businessLoss)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

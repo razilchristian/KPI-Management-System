@@ -175,12 +175,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Menu aria-hidden="true" />
               <span className="sr-only">Open navigation</span>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[260px] p-0">
+            <SheetContent side="left" className="w-[260px] p-0 flex flex-col">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <BrandMark />
               <ScrollArea className="flex-1">
                 <SidebarNav pathname={pathname} onNavigate={() => setMobileOpen(false)} />
               </ScrollArea>
+              <div className="border-t border-sidebar-border p-3">
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start text-muted-foreground"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    router.push('/')
+                  }}
+                >
+                  <LogOut data-icon="inline-start" aria-hidden="true" />
+                  Sign out
+                </Button>
+              </div>
             </SheetContent>
           </Sheet>
 
@@ -192,6 +205,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </InputGroup>
 
           <div className="ml-auto flex items-center gap-1.5">
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => router.push('/')} aria-label="Sign out">
+              <LogOut aria-hidden="true" />
+            </Button>
+
             <Button variant="ghost" size="icon" className="relative">
               <Bell aria-hidden="true" />
               <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive" aria-hidden="true" />

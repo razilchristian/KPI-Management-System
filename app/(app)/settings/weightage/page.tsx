@@ -146,53 +146,55 @@ export default function WeightagePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Employee</TableHead>
-                  <TableHead className="text-right">Current</TableHead>
-                  <TableHead className="text-right">New</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {EMPLOYEES.slice(0, 6).map((e) => {
-                  const newKpi = valid ? calculateKpi(e.scores, weights) : e.kpi
-                  const delta = Math.round((newKpi - e.kpi) * 100) / 100
-                  return (
-                    <TableRow key={e.id}>
-                      <TableCell>
-                        <span className="font-medium">{e.name.split(' ')[0]}</span>
-                        <span className="ml-1 text-xs text-muted-foreground">
-                          {e.name.split(' ')[1]}
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {e.kpi.toFixed(2)}
-                      </TableCell>
-                      <TableCell className="text-right font-medium tabular-nums">
-                        {newKpi.toFixed(2)}
-                        {delta !== 0 && (
-                          <span
-                            className={
-                              delta > 0
-                                ? 'ml-1 text-xs text-success'
-                                : 'ml-1 text-xs text-destructive'
-                            }
-                          >
-                            {delta > 0 ? '+' : ''}
-                            {delta.toFixed(2)}
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Employee</TableHead>
+                    <TableHead className="text-right">Current</TableHead>
+                    <TableHead className="text-right">New</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {EMPLOYEES.slice(0, 6).map((e) => {
+                    const newKpi = valid ? calculateKpi(e.scores, weights) : e.kpi
+                    const delta = Math.round((newKpi - e.kpi) * 100) / 100
+                    return (
+                      <TableRow key={e.id}>
+                        <TableCell>
+                          <span className="font-medium">{e.name.split(' ')[0]}</span>
+                          <span className="ml-1 text-xs text-muted-foreground">
+                            {e.name.split(' ')[1]}
                           </span>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        <RagBadge status={getRagStatus(newKpi)} />
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums text-muted-foreground">
+                          {e.kpi.toFixed(2)}
+                        </TableCell>
+                        <TableCell className="text-right font-medium tabular-nums">
+                          {newKpi.toFixed(2)}
+                          {delta !== 0 && (
+                            <span
+                              className={
+                                delta > 0
+                                  ? 'ml-1 text-xs text-success'
+                                  : 'ml-1 text-xs text-destructive'
+                              }
+                            >
+                              {delta > 0 ? '+' : ''}
+                              {delta.toFixed(2)}
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <RagBadge status={getRagStatus(newKpi)} />
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -204,42 +206,44 @@ export default function WeightagePage() {
           <CardDescription>Audit trail of weightage revisions</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Effective From</TableHead>
-                <TableHead>Changed By</TableHead>
-                <TableHead>Summary</TableHead>
-                <TableHead className="text-right">Approval</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell className="font-medium">Apr 2026</TableCell>
-                <TableCell>Anita Desai (HR)</TableCell>
-                <TableCell className="text-muted-foreground">
-                  Open Points raised 25% → 30%, Quantity reduced 25% → 20%
-                </TableCell>
-                <TableCell className="text-right">
-                  <Badge variant="outline" className="bg-success/12 text-success border-success/25">
-                    CEO Approved
-                  </Badge>
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell className="font-medium">Jan 2026</TableCell>
-                <TableCell>Rajiv Menon (CEO)</TableCell>
-                <TableCell className="text-muted-foreground">
-                  Business Loss introduced as 5th parameter at 10%
-                </TableCell>
-                <TableCell className="text-right">
-                  <Badge variant="outline" className="bg-success/12 text-success border-success/25">
-                    CEO Approved
-                  </Badge>
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Effective From</TableHead>
+                  <TableHead>Changed By</TableHead>
+                  <TableHead>Summary</TableHead>
+                  <TableHead className="text-right">Approval</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">Apr 2026</TableCell>
+                  <TableCell>Anita Desai (HR)</TableCell>
+                  <TableCell className="text-muted-foreground">
+                    Open Points raised 25% → 30%, Quantity reduced 25% → 20%
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Badge variant="outline" className="bg-success/12 text-success border-success/25">
+                      CEO Approved
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">Jan 2026</TableCell>
+                  <TableCell>Rajiv Menon (CEO)</TableCell>
+                  <TableCell className="text-muted-foreground">
+                    Business Loss introduced as 5th parameter at 10%
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Badge variant="outline" className="bg-success/12 text-success border-success/25">
+                      CEO Approved
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

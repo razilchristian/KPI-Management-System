@@ -166,6 +166,7 @@ export default function EmployeeDashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+          <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -205,6 +206,7 @@ export default function EmployeeDashboard() {
                 </TableRow>
               </TableBody>
             </Table>
+          </div>
           </CardContent>
         </Card>
 
@@ -257,49 +259,51 @@ export default function EmployeeDashboard() {
           <CardDescription>Score, classification and movement by month</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Month</TableHead>
-                <TableHead>KPI Score</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Change</TableHead>
-                <TableHead className="text-right">Detail</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {[...emp.monthlyKpi].reverse().map((m, i, arr) => {
-                const prev = arr[i + 1]?.score
-                const change = prev !== undefined ? m.score - prev : 0
-                return (
-                  <TableRow key={m.month}>
-                    <TableCell className="font-medium">{m.month} 2026</TableCell>
-                    <TableCell className="tabular-nums">{m.score.toFixed(1)} / 10</TableCell>
-                    <TableCell>
-                      <RagBadge status={getRagStatus(m.score)} />
-                    </TableCell>
-                    <TableCell
-                      className={`text-right tabular-nums ${
-                        change > 0 ? 'text-success' : change < 0 ? 'text-destructive' : 'text-muted-foreground'
-                      }`}
-                    >
-                      {prev !== undefined
-                        ? `${change > 0 ? '+' : ''}${change.toFixed(1)}`
-                        : '—'}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button variant="ghost" size="sm" asChild>
-                        <Link href={`/kpi/${emp.id}`}>
-                          <GaugeIcon data-icon="inline-start" aria-hidden="true" />
-                          View
-                        </Link>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-          </Table>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Month</TableHead>
+                  <TableHead>KPI Score</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Change</TableHead>
+                  <TableHead className="text-right">Detail</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {[...emp.monthlyKpi].reverse().map((m, i, arr) => {
+                  const prev = arr[i + 1]?.score
+                  const change = prev !== undefined ? m.score - prev : 0
+                  return (
+                    <TableRow key={m.month}>
+                      <TableCell className="font-medium">{m.month} 2026</TableCell>
+                      <TableCell className="tabular-nums">{m.score.toFixed(1)} / 10</TableCell>
+                      <TableCell>
+                        <RagBadge status={getRagStatus(m.score)} />
+                      </TableCell>
+                      <TableCell
+                        className={`text-right tabular-nums ${
+                          change > 0 ? 'text-success' : change < 0 ? 'text-destructive' : 'text-muted-foreground'
+                        }`}
+                      >
+                        {prev !== undefined
+                          ? `${change > 0 ? '+' : ''}${change.toFixed(1)}`
+                          : '—'}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button variant="ghost" size="sm" asChild>
+                          <Link href={`/kpi/${emp.id}`}>
+                            <GaugeIcon data-icon="inline-start" aria-hidden="true" />
+                            View
+                          </Link>
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

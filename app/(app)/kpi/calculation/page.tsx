@@ -161,45 +161,47 @@ export default function KpiCalculationPage() {
           <CardDescription>Step-by-step weighted contribution per parameter</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Parameter</TableHead>
-                <TableHead className="text-right">Normalized Score</TableHead>
-                <TableHead className="text-right">Weightage</TableHead>
-                <TableHead className="text-right">Calculation</TableHead>
-                <TableHead className="text-right">Contribution</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {PARAM_META.map((p) => {
-                const score = scores[p.key]
-                const contribution = (score * p.weight) / 100
-                return (
-                  <TableRow key={p.key}>
-                    <TableCell className="font-medium">{PARAMETER_LABELS[p.key]}</TableCell>
-                    <TableCell className="text-right tabular-nums">{score.toFixed(1)} / 10</TableCell>
-                    <TableCell className="text-right tabular-nums">{p.weight}%</TableCell>
-                    <TableCell className="text-right font-mono text-xs text-muted-foreground">
-                      {score.toFixed(1)} × {(p.weight / 100).toFixed(2)}
-                    </TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">
-                      {contribution.toFixed(2)}
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
-              <TableRow>
-                <TableCell className="font-semibold">Overall KPI Score</TableCell>
-                <TableCell />
-                <TableCell className="text-right text-sm text-muted-foreground">100%</TableCell>
-                <TableCell />
-                <TableCell className="text-right text-base font-semibold tabular-nums">
-                  {kpi.toFixed(2)} / 10
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Parameter</TableHead>
+                  <TableHead className="text-right">Normalized Score</TableHead>
+                  <TableHead className="text-right">Weightage</TableHead>
+                  <TableHead className="text-right">Calculation</TableHead>
+                  <TableHead className="text-right">Contribution</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {PARAM_META.map((p) => {
+                  const score = scores[p.key]
+                  const contribution = (score * p.weight) / 100
+                  return (
+                    <TableRow key={p.key}>
+                      <TableCell className="font-medium">{PARAMETER_LABELS[p.key]}</TableCell>
+                      <TableCell className="text-right tabular-nums">{score.toFixed(1)} / 10</TableCell>
+                      <TableCell className="text-right tabular-nums">{p.weight}%</TableCell>
+                      <TableCell className="text-right font-mono text-xs text-muted-foreground">
+                        {score.toFixed(1)} × {(p.weight / 100).toFixed(2)}
+                      </TableCell>
+                      <TableCell className="text-right font-medium tabular-nums">
+                        {contribution.toFixed(2)}
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+                <TableRow>
+                  <TableCell className="font-semibold">Overall KPI Score</TableCell>
+                  <TableCell />
+                  <TableCell className="text-right text-sm text-muted-foreground">100%</TableCell>
+                  <TableCell />
+                  <TableCell className="text-right text-base font-semibold tabular-nums">
+                    {kpi.toFixed(2)} / 10
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

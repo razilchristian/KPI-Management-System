@@ -214,39 +214,41 @@ export default function KpiDetailPage({
                 weight={DEFAULT_WEIGHTAGES.openPoints}
                 note={`${emp.tasksCompleted} of ${emp.tasksAssigned} assigned points closed. ${emp.tasksPending} open, 1 beyond SLA.`}
               />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Task / Action Item</TableHead>
-                    <TableHead>Assigned</TableHead>
-                    <TableHead>Due</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Aging</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {OPEN_POINTS_ROWS.map((row) => (
-                    <TableRow key={row.task}>
-                      <TableCell className="font-medium">{row.task}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.assigned}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.due}</TableCell>
-                      <TableCell>
-                        <Badge
-                          variant="outline"
-                          className={
-                            row.status === 'Closed'
-                              ? 'bg-success/12 text-success border-success/25'
-                              : 'bg-warning/15 text-warning-foreground border-warning/35'
-                          }
-                        >
-                          {row.status}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{row.aging}</TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Task / Action Item</TableHead>
+                      <TableHead>Assigned</TableHead>
+                      <TableHead>Due</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead className="text-right">Aging</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {OPEN_POINTS_ROWS.map((row) => (
+                      <TableRow key={row.task}>
+                        <TableCell className="font-medium">{row.task}</TableCell>
+                        <TableCell className="text-muted-foreground">{row.assigned}</TableCell>
+                        <TableCell className="text-muted-foreground">{row.due}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant="outline"
+                            className={
+                              row.status === 'Closed'
+                                ? 'bg-success/12 text-success border-success/25'
+                                : 'bg-warning/15 text-warning-foreground border-warning/35'
+                            }
+                          >
+                            {row.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">{row.aging}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </TabsContent>
 
             <TabsContent value="quality" className="mt-4 flex flex-col gap-3">
@@ -255,36 +257,38 @@ export default function KpiDetailPage({
                 weight={DEFAULT_WEIGHTAGES.quality}
                 note="4 of 5 quality metrics met target this month. Process compliance slightly below threshold."
               />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Metric</TableHead>
-                    <TableHead>Actual</TableHead>
-                    <TableHead>Target</TableHead>
-                    <TableHead className="text-right">Result</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {QUALITY_ROWS.map((row) => (
-                    <TableRow key={row.metric}>
-                      <TableCell className="font-medium">{row.metric}</TableCell>
-                      <TableCell className="tabular-nums">{row.value}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.target}</TableCell>
-                      <TableCell className="text-right">
-                        {row.met ? (
-                          <span className="inline-flex items-center gap-1 text-sm text-success">
-                            <CheckCircle2 className="size-4" aria-hidden="true" /> Met
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-sm text-destructive">
-                            <AlertTriangle className="size-4" aria-hidden="true" /> Missed
-                          </span>
-                        )}
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Metric</TableHead>
+                      <TableHead>Actual</TableHead>
+                      <TableHead>Target</TableHead>
+                      <TableHead className="text-right">Result</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {QUALITY_ROWS.map((row) => (
+                      <TableRow key={row.metric}>
+                        <TableCell className="font-medium">{row.metric}</TableCell>
+                        <TableCell className="tabular-nums">{row.value}</TableCell>
+                        <TableCell className="text-muted-foreground">{row.target}</TableCell>
+                        <TableCell className="text-right">
+                          {row.met ? (
+                            <span className="inline-flex items-center gap-1 text-sm text-success">
+                              <CheckCircle2 className="size-4" aria-hidden="true" /> Met
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-sm text-destructive">
+                              <AlertTriangle className="size-4" aria-hidden="true" /> Missed
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </TabsContent>
 
             <TabsContent value="quantity" className="mt-4 flex flex-col gap-3">
@@ -306,22 +310,24 @@ export default function KpiDetailPage({
                 weight={DEFAULT_WEIGHTAGES.attendance}
                 note={`${emp.attendancePct}% attendance for July. All leave taken with prior approval.`}
               />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Metric</TableHead>
-                    <TableHead className="text-right">Value</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {ATTENDANCE_ROWS.map((row) => (
-                    <TableRow key={row.metric}>
-                      <TableCell className="font-medium">{row.metric}</TableCell>
-                      <TableCell className="text-right tabular-nums">{row.value}</TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Metric</TableHead>
+                      <TableHead className="text-right">Value</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {ATTENDANCE_ROWS.map((row) => (
+                      <TableRow key={row.metric}>
+                        <TableCell className="font-medium">{row.metric}</TableCell>
+                        <TableCell className="text-right tabular-nums">{row.value}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </TabsContent>
 
             <TabsContent value="businessLoss" className="mt-4 flex flex-col gap-3">
@@ -330,28 +336,30 @@ export default function KpiDetailPage({
                 weight={DEFAULT_WEIGHTAGES.businessLoss}
                 note={`1 incident recorded with an estimated impact of ${formatINR(emp.businessLossAmount)}. Corrective action completed.`}
               />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Incident</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Impact</TableHead>
-                    <TableHead className="text-right">Corrective Action</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {LOSS_ROWS.map((row) => (
-                    <TableRow key={row.incident}>
-                      <TableCell className="font-medium">{row.incident}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.category}</TableCell>
-                      <TableCell className="tabular-nums">{formatINR(row.amount)}</TableCell>
-                      <TableCell className="text-right text-muted-foreground">
-                        {row.action}
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Incident</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead>Impact</TableHead>
+                      <TableHead className="text-right">Corrective Action</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {LOSS_ROWS.map((row) => (
+                      <TableRow key={row.incident}>
+                        <TableCell className="font-medium">{row.incident}</TableCell>
+                        <TableCell className="text-muted-foreground">{row.category}</TableCell>
+                        <TableCell className="tabular-nums">{formatINR(row.amount)}</TableCell>
+                        <TableCell className="text-right text-muted-foreground">
+                          {row.action}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </TabsContent>
           </Tabs>
         </CardContent>
